@@ -10,8 +10,8 @@ import { getNodesResponseSchema, getStatisticsSchema, getStatusTableSchema } fro
 
 export class TdarrIntegration extends Integration implements IMediaTranscodingIntegration {
   protected async testingAsync(input: IntegrationTestingInput): Promise<TestingResult> {
-    const response = await input.fetchAsync(this.url("/api/v2/is-server-alive"), {
-      method: "POST",
+    const response = await input.fetchAsync(this.url("/api/v2/status"), {
+      method: "GET",
       headers: {
         accept: "application/json",
         "X-Api-Key": super.hasSecretValue("apiKey") ? super.getSecretValue("apiKey") : "",
